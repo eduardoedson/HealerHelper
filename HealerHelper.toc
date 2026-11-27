@@ -2,7 +2,7 @@
 ## Title: HealerHelper
 ## Notes: Party, raid, say and yell announcements for healers: mana, health, aggro, drinking, death and resurrection. Messages are customizable.
 ## Author: Eduardo Alves
-## Version: 0.1.0
+## Version: 0.1.1
 ## SavedVariables: HealerHelperProfiles
 ## SavedVariablesPerCharacter: HealerHelperDB
 Safe.lua

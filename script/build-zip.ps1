@@ -16,7 +16,7 @@ $ErrorActionPreference = "Stop"
 $AddonName = "HealerHelper"
 
 # Files and folders that belong in the release, relative to the source folder.
-$IncludeFiles = @("LICENSE", "README.txt")
+$IncludeFiles = @("LICENSE", "README.md")
 $IncludeFolders = @("Media")
 
 $Source = (Resolve-Path -LiteralPath $Source).Path
@@ -78,3 +78,6 @@ Write-Host "Created $ZipPath"
 Write-Host "Version: $Version"
 Write-Host "Files:"
 $Files | Select-Object -Unique | ForEach-Object { Write-Host "  $AddonName/$($_ -replace '\\', '/')" }
+
+# Keep the CurseForge description and changelog in sync with every build.
+& (Join-Path $PSScriptRoot "build-description.ps1") -Output $Output

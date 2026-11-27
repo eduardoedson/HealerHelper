@@ -1,0 +1,32 @@
+<h2>HealerHelper</h2>
+<p>HealerHelper keeps your group informed so you can focus on healing. It posts short chat announcements when something important happens to you, and every message can be customized.</p>
+<h3>Announcements</h3>
+<ul>
+<li><strong>Aggro</strong>: an enemy is attacking you.</li>
+<li><strong>Mana alerts 1, 2 and 3</strong>: your mana dropped to a threshold (50%, 25% and 5% by default).</li>
+<li><strong>Low health</strong>: your health dropped to a threshold (25% by default).</li>
+<li><strong>Drinking</strong>: you started drinking out of combat.</li>
+<li><strong>Death</strong>: you died.</li>
+<li><strong>Resurrecting</strong>: the name of the player you are resurrecting.</li>
+</ul>
+<p>Example: <code>{{PREFIX}} Mana at 25%.</code></p>
+<h3>Features</h3>
+<ul>
+<li>Chat channel per situation: in a party (Party, Say, Yell), in a raid (Raid, Party, Say, Yell) and solo (Off, Say, Yell).</li>
+<li>Custom message for every announcement, with <code>{pct}</code> and <code>{name}</code> tokens and a Test button that previews the message only in your own chat.</li>
+<li>Custom prefix ("{{PREFIX}}" by default), or no prefix at all.</li>
+<li>"Only in dungeons and raids" option.</li>
+<li>Account-wide profiles shared between your characters.</li>
+<li>Anti-spam: at least 3 seconds between messages, and each alert posts once until you recover.</li>
+<li>Minimap button that works with round and square minimaps.</li>
+</ul>
+<h3>Usage</h3>
+<p>Type <code>/hh</code> or <code>/healerhelper</code>, or click the minimap button, to open the settings. Shift-drag the minimap button to move it.</p>
+<h3>Notes</h3>
+<ul>
+<li>Say and Yell only post inside dungeons and raids, because WoW blocks automatic Say and Yell messages from addons in the open world.</li>
+<li>If WoW blocks a chat message, announcements pause for 60 seconds and then resume automatically.</li>
+</ul>
+<h3>Changelog</h3>
+{{CHANGELOG}}
+<p>Made for World of Warcraft Forever. Current version: {{VERSION}}.</p>
