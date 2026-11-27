@@ -4,7 +4,7 @@ local public, number, integer = S.Public, S.Number, S.Integer
 local POLL, GLOBAL_INTERVAL, LOW_INTERVAL, QUEUE_LIMIT = 0.5, 3, 30, 16
 local RETRY_SECONDS = 60
 local HOME_GROUP = 1
-local DEFAULT_PREFIX = "HealerHelper:"
+local DEFAULT_PREFIX = "Healer Helper:"
 local DEFAULT_PROFILE = "Default"
 local MESSAGE_LIMIT, PREFIX_LIMIT, PROFILE_NAME_LIMIT = 200, 24, 32
 local SETTINGS_VERSION = 3
@@ -154,10 +154,12 @@ local function normalize(settings)
         settings.messages[key] = (cleaned and cleaned ~= "") and cleaned or nil
     end
     local prefix = cleanText(settings.prefix, PREFIX_LIMIT)
-    -- Replace the old "HH:" default once; later choices, including "HH:", are kept.
-    if settings.prefixVersion ~= 1 then
-        if prefix == nil or prefix == "HH:" then prefix = DEFAULT_PREFIX end
-        settings.prefixVersion = 1
+    -- Replace older default prefixes once; later choices, including those texts, are kept.
+    if settings.prefixVersion ~= 3 then
+        if prefix == nil or prefix == "HH:" or prefix == "HealerHelper:" or prefix == "Helper Healer:" then
+            prefix = DEFAULT_PREFIX
+        end
+        settings.prefixVersion = 3
     end
     settings.prefix = prefix or DEFAULT_PREFIX
     return settings
@@ -743,6 +745,15 @@ frame:SetScript("OnEvent", function(_, event, ...)
     if event == "PLAYER_LOGIN" then HB:Initialize(); return end
     if event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN" then
         local addon, blocked = ...
+        if public(addon) and addon == "HealerHelper" then
+            -- Report which protected function was blocked so it can be fixed.
+            local name = public(blocked) and type(blocked) == "string" and blocked or "unknown"
+            local combat = booleanCall(InCombatLockdown) == true and " (in combat)" or ""
+            if DEFAULT_CHAT_FRAME and type(DEFAULT_CHAT_FRAME.AddMessage) == "function" then
+                pcall(DEFAULT_CHAT_FRAME.AddMessage, DEFAULT_CHAT_FRAME,
+                    "|cff4fd1c5HealerHelper:|r WoW blocked " .. name:gsub("|", "||") .. combat .. ".")
+            end
+        end
         -- Only a blocked chat call pauses announcements; other blocked UI actions do not.
         local chatCall = not public(blocked) or type(blocked) ~= "string" or blocked:find("ChatMessage", 1, true) ~= nil
         if public(addon) and addon == "HealerHelper" and chatCall then latch("WoW blocked a HealerHelper chat message.") end

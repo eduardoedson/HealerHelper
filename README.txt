@@ -35,8 +35,8 @@ CONTENTS
 ---------------
 1. Close World of Warcraft, or be ready to reload the interface.
 2. Copy the HealerHelper folder into:
-       World of Warcraft/_classic_/Interface/AddOns/
-   (use the Interface/AddOns folder of the client you play Forever with).
+       World of Warcraft/_forever_/Interface/AddOns/
+   Create the Interface and AddOns folders if they do not exist yet.
    The folder must be named exactly "HealerHelper" and contain
    HealerHelper.toc directly inside it.
 3. Start the game. On the character select screen, click AddOns and make
@@ -201,9 +201,9 @@ Examples:
 8. MESSAGE PREFIX
 -----------------
 The prefix is added before every message, followed by a space.
-Default: HealerHelper:
+Default: Healer Helper:
 
-    Example: HealerHelper: Mana at 25%.
+    Example: Healer Helper: Mana at 25%.
 
 You can change it to anything up to 24 characters, for example [Heal] or
 HH:. Leave the box empty to send messages without a prefix.
@@ -348,7 +348,7 @@ Media/              Minimap icon.
   Raid, Say, Yell and Off choices.
 - Only in dungeons and raids option.
 - Customizable messages with {pct} and {name} tokens, plus Test preview.
-- Customizable prefix, "HealerHelper:" by default.
+- Customizable prefix, "Healer Helper:" by default.
 - Account-wide profiles.
 - Automatic retry 60 seconds after WoW blocks a chat message.
 - All announcements on by default.

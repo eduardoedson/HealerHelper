@@ -203,7 +203,6 @@ local function createProfile(name)
     HB:RefreshUI()
 end
 
-StaticPopupDialogs = StaticPopupDialogs or {}
 StaticPopupDialogs["HEALERHELPER_NEW_PROFILE"] = {
     text = "Name for the new profile.\nIt starts as a copy of the current profile.",
     button1 = ACCEPT or "Accept",
@@ -410,8 +409,8 @@ local function build()
     f:SetMovable(true)
     flat(f, {0.035, 0.045, 0.055, 0.97}, {0.2, 0.42, 0.44, 1})
     f:Hide()
-    UISpecialFrames = UISpecialFrames or {}
-    UISpecialFrames[#UISpecialFrames + 1] = "HealerHelperOptions"
+    -- Never reassign Blizzard globals such as UISpecialFrames: that taints the Escape key path.
+    tinsert(UISpecialFrames, "HealerHelperOptions")
 
     -- Header
     local header = CreateFrame("Frame", nil, f)
